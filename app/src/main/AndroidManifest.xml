@@ -14,12 +14,12 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Jeeva_Bandhu">
+        android:theme="@style/Theme.Jeeva_Bindu">
         <activity
             android:name=".MainActivity"
             android:exported="true"
             android:label="@string/app_name"
-            android:theme="@style/Theme.Jeeva_Bandhu">
+            android:theme="@style/Theme.Jeeva_Bindu">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

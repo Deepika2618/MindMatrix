@@ -49,7 +49,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
-import com.example.jeeva_bandhu.ui.theme.Jeeva_BandhuTheme
+import com.example.jeeva_bandhu.ui.theme.Jeeva_BinduTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.util.UUID
@@ -71,7 +71,7 @@ import com.google.firebase.database.PropertyName
 import com.google.firebase.database.ValueEventListener
 
 /**
- * JEEVA-BANDHU (Healthcare)
+ * JEEVA-BINDU (Healthcare)
  * A "Rapid Response" localized blood donor directory.
  */
 
@@ -196,9 +196,9 @@ class MainActivity : ComponentActivity() {
         createNotificationChannel()
         
         setContent {
-            Jeeva_BandhuTheme(dynamicColor = false) {
+            Jeeva_BinduTheme(dynamicColor = false) {
                 Surface(modifier = Modifier.fillMaxSize(), color = BackgroundColor) {
-                    JeevaBandhuApp()
+                    JeevaBinduApp()
                 }
             }
         }
@@ -244,7 +244,7 @@ fun sendAppSMS(context: Context, phoneNumber: String, message: String) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun JeevaBandhuApp() {
+fun JeevaBinduApp() {
     val context = LocalContext.current
     val database = remember { FirebaseDatabase.getInstance().reference }
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
@@ -484,7 +484,7 @@ fun JeevaBandhuApp() {
             topBar = {
                 if (currentUser != null && currentScreen != Screen.Verification && currentScreen != Screen.Map && currentScreen != Screen.Chatbot) {
                     CenterAlignedTopAppBar(
-                        title = { Text("Jeeva-Bandhu", fontWeight = FontWeight.Bold) },
+                        title = { Text("Jeeva-Bindu", fontWeight = FontWeight.Bold) },
                         navigationIcon = {
                             IconButton(onClick = { scope.launch { drawerState.open() } }) {
                                 Icon(Icons.Default.Menu, "Menu")
@@ -519,7 +519,7 @@ fun JeevaBandhuApp() {
                             generatedOtp = (1000..9999).random().toString()
                             notificationMessage = "Verification code for ${donor.phone} is $generatedOtp"
                             showNotification = true
-                            sendAppSMS(context, donor.phone, "Jeeva-Bandhu: Your verification code is $generatedOtp")
+                            sendAppSMS(context, donor.phone, "Jeeva-Bindu: Your verification code is $generatedOtp")
                             currentScreen = Screen.Verification
                         },
                         onNavigateToLogin = { currentScreen = Screen.Login },
@@ -548,7 +548,7 @@ fun JeevaBandhuApp() {
                             tempDonor?.phone?.let { 
                                 notificationMessage = "New code for $it: $generatedOtp"
                                 showNotification = true
-                                sendAppSMS(context, it, "Jeeva-Bandhu: Your new code is $generatedOtp")
+                                sendAppSMS(context, it, "Jeeva-Bindu: Your new code is $generatedOtp")
                             }
                         },
                         onVerified = {
@@ -583,7 +583,7 @@ fun JeevaBandhuApp() {
                         // Send SMS alert to all registered donors EXCEPT the person who posted it
                         donors.forEach { donor ->
                             if (donor.phone.isNotBlank() && donor.phone != currentUser?.phone) {
-                                sendAppSMS(context, donor.phone, "Jeeva-Bandhu: URGENT ${newAlert.bloodGroup} needed at ${newAlert.hospitalName} in ${newAlert.town}!")
+                                sendAppSMS(context, donor.phone, "Jeeva-Bindu: URGENT ${newAlert.bloodGroup} needed at ${newAlert.hospitalName} in ${newAlert.town}!")
                             }
                         }
                         
@@ -724,7 +724,7 @@ fun SplashScreen(onTimeout: () -> Unit) {
             )
             Spacer(modifier = Modifier.height(16.dp))
             Text(
-                "Jeeva-Bandhu",
+                "Jeeva-Bindu",
                 fontSize = 32.sp,
                 fontWeight = FontWeight.ExtraBold,
                 color = EmergencyRed
@@ -783,7 +783,7 @@ fun RegistrationScreen(
                 modifier = Modifier.size(150.dp)
             )
             Spacer(modifier = Modifier.height(16.dp))
-            Text("Jeeva-Bandhu", fontSize = 32.sp, fontWeight = FontWeight.ExtraBold, color = EmergencyRed)
+            Text("Jeeva-Bindu", fontSize = 32.sp, fontWeight = FontWeight.ExtraBold, color = EmergencyRed)
             Spacer(modifier = Modifier.height(32.dp))
             Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(28.dp), colors = CardDefaults.cardColors(containerColor = Color.White)) {
                 Column(modifier = Modifier.padding(24.dp)) {
@@ -872,7 +872,7 @@ fun AdminRegistrationScreen(onRegistered: (DonorProfile) -> Unit, onBack: () -> 
             modifier = Modifier.size(150.dp)
         )
         Spacer(modifier = Modifier.height(16.dp))
-        Text("Jeeva-Bandhu", fontSize = 32.sp, fontWeight = FontWeight.ExtraBold, color = EmergencyRed)
+        Text("Jeeva-Bindu", fontSize = 32.sp, fontWeight = FontWeight.ExtraBold, color = EmergencyRed)
         Text("Admin Registration", color = Color.Black)
         Spacer(modifier = Modifier.height(24.dp))
         Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(28.dp), colors = CardDefaults.cardColors(containerColor = Color.White)) {
@@ -949,7 +949,7 @@ fun LoginScreen(donors: List<DonorProfile>, onLoginSuccess: (DonorProfile) -> Un
             modifier = Modifier.size(150.dp)
         )
         Spacer(modifier = Modifier.height(16.dp))
-        Text("Jeeva-Bandhu", fontSize = 32.sp, fontWeight = FontWeight.ExtraBold, color = EmergencyRed)
+        Text("Jeeva-Bindu", fontSize = 32.sp, fontWeight = FontWeight.ExtraBold, color = EmergencyRed)
         Text("Donor Login", color = Color.Black)
         Spacer(modifier = Modifier.height(32.dp))
         Card(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(28.dp), colors = CardDefaults.cardColors(containerColor = Color.White)) {
@@ -1066,7 +1066,7 @@ fun DashboardScreen(
                                         // Send SMS to EVERYONE registered EXCEPT the responder
                                         donors.forEach { donor ->
                                             if (donor.phone.isNotBlank() && donor.phone != currentUser?.phone) {
-                                                sendAppSMS(context, donor.phone, "Jeeva-Bandhu: ${currentUser?.name ?: "A donor"} is responding to the emergency at ${alert.hospitalName}!")
+                                                sendAppSMS(context, donor.phone, "Jeeva-Bindu: ${currentUser?.name ?: "A donor"} is responding to the emergency at ${alert.hospitalName}!")
                                             }
                                         }
                                     }
@@ -1569,7 +1569,7 @@ fun ChatBubble(text: String, isUser: Boolean) {
 
 @Preview(showBackground = true)
 @Composable
-fun DefaultPreview() { Jeeva_BandhuTheme { Surface(modifier = Modifier.fillMaxSize()) { JeevaBandhuApp() } } }
+fun DefaultPreview() { Jeeva_BinduTheme { Surface(modifier = Modifier.fillMaxSize()) { JeevaBinduApp() } } }
 
 // --- 9. Blood Banks Screen ---
 @Composable
